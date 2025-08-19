@@ -1,0 +1,18 @@
+{
+  "groups": [
+    {
+      "name": "cn.smart.logtimex",
+      "type": "cn.smart.logtimex.properties.LogTimeXProperty",
+      "sourceType": "cn.smart.logtimex.properties.LogTimeXProperty"
+    }
+  ],
+  "properties": [
+    {
+      "name": "cn.smart.logtimex.enable",
+      "type": "java.lang.Boolean",
+      "sourceType": "cn.smart.logtimex.properties.LogTimeXProperty",
+      "defaultValue": false
+    }
+  ],
+  "hints": []
+}

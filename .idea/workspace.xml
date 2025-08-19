@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1254daa5-bfbd-4059-8054-122368c2124f" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="Interface" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="customMavenHome" value="D:\Maven\apache-maven-3.9.9" />
+        <option name="localRepository" value="D:\Maven\apache-maven-3.9.9\repository" />
+        <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
+        <option name="useMavenConfig" value="false" />
+        <option name="userSettingsFile" value="D:\Maven\apache-maven-3.9.9\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="MavenRunner">
+    <option name="skipTests" value="true" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="2vCy29jSNJwj9q3qC1t9im5q9Ls" />
+  <component name="ProjectViewState">
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.logtimex-spring-boot-starter [deploy].executor": "Run",
+    "Maven.smart-core [clean].executor": "Run",
+    "Maven.smart-core [deploy].executor": "Run",
+    "Maven.smart-core [install].executor": "Run",
+    "Maven.smart-core [package].executor": "Run",
+    "Maven.wapperx-spring-boot-starter [clean].executor": "Run",
+    "Maven.wapperx-spring-boot-starter [deploy].executor": "Run",
+    "Maven.wbs-root [clean].executor": "Run",
+    "Maven.wbs-root [deploy].executor": "Run",
+    "Maven.wbs-root [install].executor": "Run",
+    "Maven.wbs-root [package].executor": "Run",
+    "Maven.wbs-root [site].executor": "Run",
+    "Maven.xxl-jobx-spring-boot-starter [package].executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
+    "jdk.selected.JAVA_MODULE": "17",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/JAVA/SpringBoot/wbs-root/common-feign-spring-boot-starter/src/main/java/cn/smart/feign",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.37514383",
+    "settings.editor.selected.configurable": "cn.yiiguxing.plugin.translate",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\JAVA\SpringBoot\wbs-root\common-feign-spring-boot-starter\src\main\java\cn\smart\feign" />
+      <recent name="E:\JAVA\SpringBoot\wbs-root" />
+      <recent name="E:\JAVA\SpringBoot\wbs-root\xxl-jobx-spring-boot-starter\src\main\java\cn\smart\xxljobx" />
+      <recent name="E:\JAVA\SpringBoot\wbs-root\xxl-jobx-spring-boot-starter\src\main\resources" />
+      <recent name="E:\JAVA\SpringBoot\wbs-root\xxl-jobx-spring-boot-starter\src\main\java\cn\smart\xxljobx\autoconfigure" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="cn.smart.tokenx.config" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Spring Boot.WbsRootApplication">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="WbsRootApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="wbs-root" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="cn.bs.WbsRootApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="XxlJobxSpringBootStarterApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="xxl-jobx-spring-boot-starter" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.smart.xxljobxspringbootstarter.XxlJobxSpringBootStarterApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1254daa5-bfbd-4059-8054-122368c2124f" name="Changes" comment="" />
+      <created>1739603864078</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1739603864078</updated>
+      <workItem from="1743663143494" duration="1681000" />
+      <workItem from="1743672589160" duration="35000" />
+      <workItem from="1743672639922" duration="40000" />
+      <workItem from="1744187865780" duration="780000" />
+      <workItem from="1744189764223" duration="649000" />
+      <workItem from="1744203609359" duration="1381000" />
+      <workItem from="1744268364418" duration="14576000" />
+      <workItem from="1744331991796" duration="3814000" />
+      <workItem from="1744354328025" duration="1087000" />
+      <workItem from="1744358900851" duration="636000" />
+      <workItem from="1744364574501" duration="521000" />
+      <workItem from="1744425787948" duration="343000" />
+      <workItem from="1744427806565" duration="41000" />
+      <workItem from="1744544804542" duration="972000" />
+      <workItem from="1744852061542" duration="496000" />
+      <workItem from="1745283457927" duration="305000" />
+      <workItem from="1745284013237" duration="33000" />
+      <workItem from="1748392547111" duration="1779000" />
+      <workItem from="1748518513860" duration="128000" />
+      <workItem from="1749109197117" duration="939000" />
+      <workItem from="1749123200265" duration="1200000" />
+      <workItem from="1749883898322" duration="99000" />
+      <workItem from="1750486960379" duration="677000" />
+      <workItem from="1750487669501" duration="5000" />
+      <workItem from="1750496847526" duration="1237000" />
+      <workItem from="1750734812853" duration="9988000" />
+      <workItem from="1750752438749" duration="1302000" />
+      <workItem from="1750764706994" duration="274000" />
+      <workItem from="1750772014005" duration="33000" />
+      <workItem from="1750772153691" duration="9000" />
+      <workItem from="1750772775094" duration="129000" />
+      <workItem from="1750811936058" duration="214000" />
+      <workItem from="1751015317482" duration="1262000" />
+      <workItem from="1751074124035" duration="637000" />
+      <workItem from="1751330793256" duration="265000" />
+      <workItem from="1753088721669" duration="1513000" />
+      <workItem from="1753449916070" duration="285000" />
+      <workItem from="1753451892549" duration="240000" />
+      <workItem from="1753495752762" duration="848000" />
+      <workItem from="1753509692916" duration="19000" />
+      <workItem from="1753596820660" duration="1263000" />
+      <workItem from="1753668706675" duration="65000" />
+      <workItem from="1753669086520" duration="16000" />
+      <workItem from="1753673264041" duration="53000" />
+      <workItem from="1753684530684" duration="74000" />
+      <workItem from="1753684836314" duration="33000" />
+      <workItem from="1753865964233" duration="652000" />
+      <workItem from="1753867872042" duration="1752000" />
+      <workItem from="1753882861941" duration="62000" />
+      <workItem from="1754661190919" duration="327000" />
+      <workItem from="1754705853358" duration="1915000" />
+      <workItem from="1754970170075" duration="2476000" />
+      <workItem from="1755069882726" duration="271000" />
+      <workItem from="1755590936197" duration="1300000" />
+      <workItem from="1755592589677" duration="1975000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

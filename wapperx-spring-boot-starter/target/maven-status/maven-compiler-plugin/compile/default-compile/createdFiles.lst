@@ -1,0 +1,5 @@
+cn\smart\wapperx\advice\ApiResponseAdvice.class
+cn\smart\wapperx\aop\WapperXAop.class
+cn\smart\wapperx\properties\WapperXProperty.class
+META-INF\spring-configuration-metadata.json
+cn\smart\wapperx\autoconfigure\WapperXAutoConfiguration.class
