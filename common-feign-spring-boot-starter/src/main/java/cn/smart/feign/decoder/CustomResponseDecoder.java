@@ -1,50 +1,64 @@
 package cn.smart.feign.decoder;
+import cn.hutool.core.util.TypeUtil;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import cn.smart.core.exception.BizException;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import feign.Response;
+import feign.Util;
+import feign.codec.DecodeException;
 import feign.codec.Decoder;
-import feign.FeignException;
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.lang.reflect.Type;
+import java.util.List;
+
 public class CustomResponseDecoder implements Decoder {
     @Override
-    public Object decode(Response response, Type type) throws IOException, FeignException {
-        if (response.body() == null) {
-            BizException.throwBizException(400, "无返回数据");
-            return null;
-        }
-        String body = readStream(response.body().asInputStream());
-
-        JSONObject obj = JSON.parseObject(body);
-        int code = obj.getInteger("code");
-
-        if (code == 0) {
-            Object dataObj = obj.get("data");
-            if (dataObj == null) {
+    public Object decode(Response response, Type type) throws IOException, DecodeException {
+        try {
+            // 检查响应体是否为空
+            if (response.body() == null) {
+                throw new DecodeException(response.status(), "响应体为空", response.request());
+            }
+            // 将响应体转为字符串
+            String bodyStr = Util.toString(response.body().asReader(Util.UTF_8));
+            if (bodyStr == null || bodyStr.isEmpty()) {
+                throw new DecodeException(response.status(), "响应体内容为空", response.request());
+            }
+            // 解析JSON为JSONObject
+            JSONObject jsonObject = JSONUtil.parseObj(bodyStr, true);
+            // 获取code并判断是否成功
+            int code = JSONUtil.getByPath(jsonObject, "code", -1);
+            if (code != 0) {
+                String message = JSONUtil.getByPath(jsonObject, "msg", "未知错误").toString();
+                BizException.throwBizException(code, message);
+            }
+            // 获取data字段
+            Object data = JSONUtil.getByPath(jsonObject, "data");
+            if (data == null) {
                 return null;
             }
-            if (type == String.class) {
-                return dataObj.toString();
+            // 获取返回类型
+            Class<?> targetClass = TypeUtil.getClass(type);
+            Object result;
+            // 处理List类型
+            if (targetClass.isAssignableFrom(List.class)) {
+                Type typeArgument = TypeUtil.getTypeArgument(type);
+                if (typeArgument == null) {
+                    throw new DecodeException(response.status(), "无法解析List泛型类型", response.request());
+                }
+                Class<?> elementClass = TypeUtil.getClass(typeArgument);
+                result = JSONUtil.toList(JSONUtil.toJsonStr(data), elementClass);
+            } else if (targetClass == String.class) {
+                // 特殊处理String类型
+                result = data.toString();
+            } else {
+                // 其他类型直接转换
+                result = JSONUtil.toBean(JSONUtil.toJsonStr(data), targetClass);
             }
-            return JSON.parseObject(JSON.toJSONString(dataObj), type);
-        } else {
-            String msg = obj.getString("msg");
-            BizException.throwBizException(code, msg);
-            return null;
+            return result;
+        } catch (Exception ex) {
+            // 捕获所有异常，转换为DecodeException
+            throw new DecodeException(response.status(), "Feign解析错误: " + ex.getMessage(), response.request(), ex);
         }
-    }
-    private String readStream(InputStream is) throws IOException {
-        StringBuilder sb = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, "UTF-8"))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line);
-            }
-        }
-        return sb.toString();
     }
 }
