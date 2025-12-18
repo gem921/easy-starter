@@ -1,6 +1,7 @@
 package cn.smart.pagex.aop;
 
 import cn.hutool.core.util.ObjectUtil;
+import cn.smart.pagex.api.PageParam;
 import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -21,15 +22,10 @@ public class PageXAop {
     //切点
     @Pointcut("@annotation(cn.smart.core.annotation.PageX)")
     public void point() {
-        System.out.println("PageX");
-    }
-    //前置通知
-    @Before("point()")
-    public void before() {
-        System.out.println("PageX before");
+        System.out.println("PageX生效");
     }
     //环绕通知
-    @Around("point()")
+    /*@Around("point()")
     public Object around(ProceedingJoinPoint joinPoint) throws Throwable {
         log.debug("pageX-before");
         // 获取当前请求的RequestAttributes
@@ -49,10 +45,52 @@ public class PageXAop {
         Object value = joinPoint.proceed();
         log.debug("pageX-after");
         return value;
-    }
-    //后置通知
-    @After("point()")
-    public void after() {
-        System.out.println("PageX after");
+    }*/
+    @Around("point()")
+    public Object around(ProceedingJoinPoint joinPoint) throws Throwable {
+
+        Integer pageNum = null;
+        Integer pageSize = null;
+
+        for (Object arg : joinPoint.getArgs()) {
+            if (arg instanceof PageParam) {
+                PageParam pageParam = (PageParam) arg;
+                pageNum = pageParam.getPageNum();
+                pageSize = pageParam.getPageSize();
+                break;
+            }
+        }
+
+        if (pageNum == null || pageSize == null) {
+            RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
+            if (attributes instanceof ServletRequestAttributes) {
+                HttpServletRequest request =
+                        ((ServletRequestAttributes) attributes).getRequest();
+
+                if (pageNum == null) {
+                    String p = request.getParameter("pageNum");
+                    if (ObjectUtil.isNotEmpty(p)) {
+                        pageNum = Integer.valueOf(p);
+                    }
+                }
+
+                if (pageSize == null) {
+                    String s = request.getParameter("pageSize");
+                    if (ObjectUtil.isNotEmpty(s)) {
+                        pageSize = Integer.valueOf(s);
+                    }
+                }
+            }
+        }
+
+        if (pageNum != null && pageSize != null) {
+            PageHelper.startPage(pageNum, pageSize);
+        }
+
+        try {
+            return joinPoint.proceed();
+        } finally {
+            PageHelper.clearPage();
+        }
     }
 }

@@ -5,8 +5,45 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1254daa5-bfbd-4059-8054-122368c2124f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/src/main/java/cn/smart/pagex/api/PageParam.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-feign-spring-boot-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/common-feign-spring-boot-starter/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common-feign-spring-boot-starter/src/main/java/cn/smart/feign/autoconfigure/FeignDecoderAutoConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-feign-spring-boot-starter/src/main/java/cn/smart/feign/autoconfigure/FeignDecoderAutoConfiguration.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/common-feign-spring-boot-starter/src/main/java/cn/smart/feign/decoder/CustomResponseDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-feign-spring-boot-starter/src/main/java/cn/smart/feign/decoder/CustomResponseDecoder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/aop/LogTimeXAop.class" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/aop/LogTimeXAop.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/autoconfigure/LogTimeXAutoConfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/autoconfigure/LogTimeXAutoConfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/properties/LogTimeXProperty.class" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/classes/cn/smart/logtimex/properties/LogTimeXProperty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/src/main/java/cn/smart/pagex/aop/PageXAop.java" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/src/main/java/cn/smart/pagex/aop/PageXAop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/aop/PageXAop.class" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/aop/PageXAop.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/autoconfigure/PageXAutoConfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/autoconfigure/PageXAutoConfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/properties/PageXProperty.class" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/classes/cn/smart/pagex/properties/PageXProperty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/src/main/java/cn/smart/core/annotation/PageX.java" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/src/main/java/cn/smart/core/annotation/PageX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/LogTimeX.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/LogTimeX.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/NoWapperX.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/NoWapperX.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/PageX.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/annotation/PageX.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/dto/ApiResponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/dto/ApiResponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/exception/BizException.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/exception/BizException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/model/UserSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/model/UserSession.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/util/UserContext.class" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/classes/cn/smart/core/util/UserContext.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/autoconfigure/TokenXAutoconfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/autoconfigure/TokenXAutoconfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/config/WebConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/config/WebConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/interceptors/TokenInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/interceptors/TokenInterceptor.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/properties/TokenXProperty.class" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/classes/cn/smart/tokenx/properties/TokenXProperty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/advice/ApiResponseAdvice.class" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/advice/ApiResponseAdvice.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/aop/WapperXAop.class" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/aop/WapperXAop.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/autoconfigure/WapperXAutoConfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/autoconfigure/WapperXAutoConfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/properties/WapperXProperty.class" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/classes/cn/smart/wapperx/properties/WapperXProperty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +67,7 @@
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
+        <option name="alwaysUpdateSnapshots" value="true" />
         <option name="customMavenHome" value="D:\Maven\apache-maven-3.9.9" />
         <option name="localRepository" value="D:\Maven\apache-maven-3.9.9\repository" />
         <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
@@ -50,6 +88,7 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Maven.common-feign-spring-boot-starter [deploy].executor&quot;: &quot;Run&quot;,
     &quot;Maven.logtimex-spring-boot-starter [deploy].executor&quot;: &quot;Run&quot;,
     &quot;Maven.smart-core [clean].executor&quot;: &quot;Run&quot;,
     &quot;Maven.smart-core [deploy].executor&quot;: &quot;Run&quot;,
@@ -68,7 +107,7 @@
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/JAVA/SpringBoot/wbs-root/common-feign-spring-boot-starter/src/main/java/cn/smart/feign&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/JAVA/yunji-java&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -77,7 +116,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.37514383&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;cn.yiiguxing.plugin.translate&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -183,7 +222,30 @@
       <workItem from="1755069882726" duration="271000" />
       <workItem from="1755590936197" duration="1300000" />
       <workItem from="1755592589677" duration="3134000" />
-      <workItem from="1755597621396" duration="34000" />
+      <workItem from="1755597621396" duration="704000" />
+      <workItem from="1755599956805" duration="1196000" />
+      <workItem from="1755612282080" duration="107000" />
+      <workItem from="1755676022045" duration="4803000" />
+      <workItem from="1755696247661" duration="94000" />
+      <workItem from="1755760619645" duration="711000" />
+      <workItem from="1755763192802" duration="1610000" />
+      <workItem from="1755843019616" duration="15000" />
+      <workItem from="1756131760965" duration="12000" />
+      <workItem from="1756202168421" duration="2000" />
+      <workItem from="1756202188490" duration="13000" />
+      <workItem from="1756985656714" duration="65000" />
+      <workItem from="1756985779246" duration="613000" />
+      <workItem from="1757051270438" duration="125000" />
+      <workItem from="1761112454471" duration="1917000" />
+      <workItem from="1761116406434" duration="6000" />
+      <workItem from="1761286517005" duration="362000" />
+      <workItem from="1761643901552" duration="632000" />
+      <workItem from="1762505176366" duration="23000" />
+      <workItem from="1764321520699" duration="82000" />
+      <workItem from="1764325983019" duration="8000" />
+      <workItem from="1764899832594" duration="727000" />
+      <workItem from="1765246892852" duration="152000" />
+      <workItem from="1766043857900" duration="3698000" />
     </task>
     <servers />
   </component>
