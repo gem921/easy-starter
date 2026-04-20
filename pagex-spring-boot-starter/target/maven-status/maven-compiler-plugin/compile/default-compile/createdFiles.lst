@@ -1,4 +1,5 @@
-cn\smart\pagex\autoconfigure\PageXAutoConfiguration.class
+cn\smart\pagex\api\PageParam.class
 cn\smart\pagex\properties\PageXProperty.class
-META-INF\spring-configuration-metadata.json
 cn\smart\pagex\aop\PageXAop.class
+cn\smart\pagex\autoconfigure\PageXAutoConfiguration.class
+META-INF\spring-configuration-metadata.json
