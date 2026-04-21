@@ -5,18 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1254daa5-bfbd-4059-8054-122368c2124f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/logtimex-spring-boot-starter/target/logtimex-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/pagex-spring-boot-starter/target/pagex-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/smart-core/target/smart-core-0.0.1-SNAPSHOT.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/tokenx-spring-boot-starter/target/tokenx-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT-sources.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/wapperx-spring-boot-starter/target/wapperx-spring-boot-starter-0.0.1-SNAPSHOT.jar" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -228,7 +220,7 @@
       <workItem from="1768550879583" duration="1845000" />
       <workItem from="1776670168587" duration="816000" />
       <workItem from="1776677834915" duration="318000" />
-      <workItem from="1776678760452" duration="460000" />
+      <workItem from="1776678760452" duration="725000" />
     </task>
     <servers />
   </component>
