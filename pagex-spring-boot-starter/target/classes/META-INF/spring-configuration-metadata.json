@@ -8,8 +8,23 @@
   ],
   "properties": [
     {
+      "name": "cn.smart.pagex.default-page-num",
+      "type": "java.lang.Integer",
+      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+    },
+    {
+      "name": "cn.smart.pagex.default-page-size",
+      "type": "java.lang.Integer",
+      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+    },
+    {
       "name": "cn.smart.pagex.enable",
       "type": "java.lang.Boolean",
+      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+    },
+    {
+      "name": "cn.smart.pagex.max-page-size",
+      "type": "java.lang.Integer",
       "sourceType": "cn.smart.pagex.properties.PageXProperty"
     }
   ],

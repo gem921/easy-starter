@@ -11,14 +11,13 @@ import feign.Util;
 import feign.codec.DecodeException;
 import feign.codec.Decoder;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
-@Configuration
 public class CustomResponseDecoder implements Decoder {
 
     @Override
@@ -31,7 +30,7 @@ public class CustomResponseDecoder implements Decoder {
         JSONObject jsonObject = JSONUtil.parseObj(bodyStr, true);
 
         // 判断是否符合标准返回格式
-        if (jsonObject.get("code") == null || jsonObject.get("data") == null || jsonObject.get("msg") == null) {
+        if (jsonObject.get("code") == null || (!jsonObject.containsKey("message") && !jsonObject.containsKey("msg"))) {
             // 非标准格式，直接返回原数据
             return jsonObject;
         }
@@ -39,21 +38,29 @@ public class CustomResponseDecoder implements Decoder {
         // 标准格式处理
         int code = jsonObject.getInt("code");
         Object data = jsonObject.get("data");
+        String message = jsonObject.getStr("message", jsonObject.getStr("msg"));
         if (code != 0) {
-            throw new BizException(code, jsonObject.getStr("msg"));
-        }
-        if (data == null) {
-            throw new BizException(1, "数据为空");
+            throw new BizException(code, message);
         }
 
         try {
             Class<?> targetClass = TypeUtil.getClass(type);
+            if (data == null) {
+                return null;
+            }
+
+            if (String.class == targetClass) {
+                return data.toString();
+            }
 
             // 支持 List 类型
             if (List.class.isAssignableFrom(targetClass)) {
                 Type typeArgument = TypeUtil.getTypeArgument(type);
                 Class<?> elementClass = TypeUtil.getClass(typeArgument);
                 return JSONUtil.toList(data.toString(), elementClass);
+            }
+            if (Map.class.isAssignableFrom(targetClass)) {
+                return JSONUtil.parseObj(data);
             }
 
             // 支持基本类型

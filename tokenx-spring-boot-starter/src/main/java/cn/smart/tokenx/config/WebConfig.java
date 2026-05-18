@@ -3,20 +3,33 @@ package cn.smart.tokenx.config;
 import cn.hutool.core.util.StrUtil;
 import cn.smart.tokenx.interceptors.TokenInterceptor;
 import cn.smart.tokenx.properties.TokenXProperty;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    @Autowired
-    private TokenXProperty tokenXProperty;
+    private final TokenXProperty tokenXProperty;
+
+    public WebConfig(TokenXProperty tokenXProperty) {
+        this.tokenXProperty = tokenXProperty;
+    }
+
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new TokenInterceptor(tokenXProperty.getKey()))
-                .addPathPatterns(tokenXProperty.getPathPatterns()) // 拦截所有api开头的接口请求
-                .excludePathPatterns(StrUtil.split(tokenXProperty.getExcludePathPatterns(),",")) ///白名单
-                .order(1);
+        registry.addInterceptor(new TokenInterceptor(tokenXProperty))
+                .addPathPatterns(splitPatterns(tokenXProperty.getPathPatterns()))
+                .excludePathPatterns(splitPatterns(tokenXProperty.getExcludePathPatterns()))
+                .order(tokenXProperty.getOrder());
+    }
+
+    private List<String> splitPatterns(String patterns) {
+        if (StrUtil.isBlank(patterns)) {
+            return new ArrayList<>();
+        }
+        return StrUtil.splitTrim(patterns, ",");
     }
 }

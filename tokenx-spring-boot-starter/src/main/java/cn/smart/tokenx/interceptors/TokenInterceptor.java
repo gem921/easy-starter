@@ -3,6 +3,7 @@ package cn.smart.tokenx.interceptors;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.exceptions.ValidateException;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
@@ -12,20 +13,36 @@ import cn.smart.core.exception.BizException;
 
 import cn.smart.core.model.UserSession;
 import cn.smart.core.util.UserContext;
+import cn.smart.tokenx.properties.TokenXProperty;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 
+@Slf4j
 public class TokenInterceptor implements HandlerInterceptor {
-    private String jwtKey;
-    public TokenInterceptor(String jwtKey){
-        this.jwtKey =jwtKey;
+    private final TokenXProperty tokenXProperty;
+
+    public TokenInterceptor(TokenXProperty tokenXProperty) {
+        this.tokenXProperty = tokenXProperty;
     }
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        String token = request.getHeader("token"); // 从请求头中获取token
+        UserContext.remove();
+        if (HttpMethod.OPTIONS.matches(request.getMethod())) {
+            return true;
+        }
+
+        String jwtKey = tokenXProperty.getKey();
+        if (StrUtil.isBlank(jwtKey)) {
+            BizException.throwBizException(500, "tokenx key未配置");
+        }
+
+        String token = resolveToken(request);
         if(ObjectUtil.isEmpty(token)){
             BizException.throwBizException(403,"token不能为空");
         }
@@ -38,11 +55,11 @@ public class TokenInterceptor implements HandlerInterceptor {
             b=true;
         }
         catch (ValidateException ex){
-            ex.printStackTrace();
+            log.debug("token已过期", ex);
             BizException.throwBizException(406,"token时间过期");
         }
         catch (Exception ex){
-            ex.printStackTrace();
+            log.debug("token校验失败", ex);
         }
         if(b==false){
             //验证不通过
@@ -54,5 +71,24 @@ public class TokenInterceptor implements HandlerInterceptor {
         UserContext.set(userSession); //把userSession 贴到当前线程的脑门上
 
         return  true;
+    }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
+        UserContext.remove();
+    }
+
+    private String resolveToken(HttpServletRequest request) {
+        String token = request.getHeader(tokenXProperty.getHeaderName());
+        if (StrUtil.isNotBlank(token)) {
+            return token;
+        }
+        String authorization = request.getHeader(tokenXProperty.getAuthorizationHeaderName());
+        String bearerPrefix = tokenXProperty.getBearerPrefix();
+        if (StrUtil.isNotBlank(authorization) && StrUtil.isNotBlank(bearerPrefix)
+                && StrUtil.startWithIgnoreCase(authorization, bearerPrefix)) {
+            return StrUtil.subAfter(authorization, bearerPrefix, false);
+        }
+        return null;
     }
 }

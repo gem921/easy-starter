@@ -8,12 +8,27 @@
   ],
   "properties": [
     {
+      "name": "cn.smart.tokenx.authorization-header-name",
+      "type": "java.lang.String",
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+    },
+    {
+      "name": "cn.smart.tokenx.bearer-prefix",
+      "type": "java.lang.String",
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+    },
+    {
       "name": "cn.smart.tokenx.enable",
       "type": "java.lang.Boolean",
       "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
     },
     {
       "name": "cn.smart.tokenx.exclude-path-patterns",
+      "type": "java.lang.String",
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+    },
+    {
+      "name": "cn.smart.tokenx.header-name",
       "type": "java.lang.String",
       "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
     },
