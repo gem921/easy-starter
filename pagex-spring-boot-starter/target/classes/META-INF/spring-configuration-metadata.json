@@ -10,8 +10,7 @@
     {
       "name": "cn.smart.pagex.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.pagex.properties.PageXProperty",
-      "defaultValue": false
+      "sourceType": "cn.smart.pagex.properties.PageXProperty"
     }
   ],
   "hints": []

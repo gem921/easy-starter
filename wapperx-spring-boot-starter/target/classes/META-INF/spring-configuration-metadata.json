@@ -10,8 +10,7 @@
     {
       "name": "cn.smart.wapperx.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.wapperx.properties.WapperXProperty",
-      "defaultValue": false
+      "sourceType": "cn.smart.wapperx.properties.WapperXProperty"
     }
   ],
   "hints": []

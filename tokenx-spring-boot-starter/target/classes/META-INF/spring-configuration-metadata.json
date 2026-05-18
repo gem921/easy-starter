@@ -10,8 +10,7 @@
     {
       "name": "cn.smart.tokenx.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
-      "defaultValue": false
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
     },
     {
       "name": "cn.smart.tokenx.exclude-path-patterns",
@@ -26,14 +25,12 @@
     {
       "name": "cn.smart.tokenx.order",
       "type": "java.lang.Integer",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
-      "defaultValue": 1
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
     },
     {
       "name": "cn.smart.tokenx.path-patterns",
       "type": "java.lang.String",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
-      "defaultValue": "\/api\/**"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
     }
   ],
   "hints": []
