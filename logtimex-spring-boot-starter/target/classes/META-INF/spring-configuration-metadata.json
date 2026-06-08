@@ -10,7 +10,8 @@
     {
       "name": "cn.smart.logtimex.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.logtimex.properties.LogTimeXProperty"
+      "sourceType": "cn.smart.logtimex.properties.LogTimeXProperty",
+      "defaultValue": false
     }
   ],
   "hints": []

@@ -10,17 +10,20 @@
     {
       "name": "cn.smart.tokenx.authorization-header-name",
       "type": "java.lang.String",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": "Authorization"
     },
     {
       "name": "cn.smart.tokenx.bearer-prefix",
       "type": "java.lang.String",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": "Bearer "
     },
     {
       "name": "cn.smart.tokenx.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": false
     },
     {
       "name": "cn.smart.tokenx.exclude-path-patterns",
@@ -30,7 +33,8 @@
     {
       "name": "cn.smart.tokenx.header-name",
       "type": "java.lang.String",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": "token"
     },
     {
       "name": "cn.smart.tokenx.key",
@@ -40,12 +44,14 @@
     {
       "name": "cn.smart.tokenx.order",
       "type": "java.lang.Integer",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": 1
     },
     {
       "name": "cn.smart.tokenx.path-patterns",
       "type": "java.lang.String",
-      "sourceType": "cn.smart.tokenx.properties.TokenXProperty"
+      "sourceType": "cn.smart.tokenx.properties.TokenXProperty",
+      "defaultValue": "\/api\/**"
     }
   ],
   "hints": []

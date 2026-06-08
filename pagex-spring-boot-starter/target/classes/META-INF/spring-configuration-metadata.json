@@ -10,22 +10,26 @@
     {
       "name": "cn.smart.pagex.default-page-num",
       "type": "java.lang.Integer",
-      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+      "sourceType": "cn.smart.pagex.properties.PageXProperty",
+      "defaultValue": 1
     },
     {
       "name": "cn.smart.pagex.default-page-size",
       "type": "java.lang.Integer",
-      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+      "sourceType": "cn.smart.pagex.properties.PageXProperty",
+      "defaultValue": 10
     },
     {
       "name": "cn.smart.pagex.enable",
       "type": "java.lang.Boolean",
-      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+      "sourceType": "cn.smart.pagex.properties.PageXProperty",
+      "defaultValue": false
     },
     {
       "name": "cn.smart.pagex.max-page-size",
       "type": "java.lang.Integer",
-      "sourceType": "cn.smart.pagex.properties.PageXProperty"
+      "sourceType": "cn.smart.pagex.properties.PageXProperty",
+      "defaultValue": 0
     }
   ],
   "hints": []

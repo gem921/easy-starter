@@ -1,5 +1,5 @@
 cn\smart\tokenx\autoconfigure\TokenXAutoconfiguration.class
 cn\smart\tokenx\config\WebConfig.class
+cn\smart\tokenx\interceptors\TokenInterceptor.class
 cn\smart\tokenx\properties\TokenXProperty.class
 META-INF\spring-configuration-metadata.json
-cn\smart\tokenx\interceptors\TokenInterceptor.class
