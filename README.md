@@ -1,17 +1,60 @@
-# WBS-Root - Spring Boot Starter 集合
+<div align="center">
 
-基于 Spring Boot 2.3.12 / Spring Cloud Hoxton.SR12 / Spring Cloud Alibaba 2.2.10-RC1 的轻量级 Starter 组件集合，提供统一响应包装、自动分页、方法耗时统计、JWT Token 验证、XXL-JOB 集成、Feign 响应解码等开箱即用的能力。
+# Easy Starter
 
-```
-坐标: cn.bs:wbs-root:0.0.1-SNAPSHOT
-```
+**一组开箱即用的 Spring Boot Starter 集合**
+
+统一响应包装 · 自动分页 · 方法耗时统计 · JWT Token 验证 · XXL-JOB 集成 · Feign 响应解码
+
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.3.12-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-Hoxton.SR12-brightgreen.svg)](https://spring.io/projects/spring-cloud)
+[![JDK](https://img.shields.io/badge/JDK-8%2B-orange.svg)](https://www.oracle.com/java/)
+
+</div>
 
 ---
+
+## 简介
+
+Easy Starter 是一组轻量级、低侵入的 Spring Boot Starter 组件集合，把日常开发中重复的样板能力（响应包装、分页、Token 校验、链路耗时、任务调度、Feign 解码）抽象成开箱即用的模块。每个 Starter 都遵循「按需引入、配置开关、约定优于配置」的原则，引入依赖、打开开关即可使用，对业务代码几乎零侵入。
+
+基于 Spring Boot 2.3.12 / Spring Cloud Hoxton.SR12 / Spring Cloud Alibaba 2.2.10-RC1 构建。
+
+## 特性
+
+- **按需引入** —— 每个能力独立成 Starter，用什么引什么，互不依赖。
+- **配置即开关** —— 统一 `cn.smart.*` 配置前缀，一个 `enable` 属性控制启停。
+- **低侵入** —— 基于 AOP、拦截器、`ResponseBodyAdvice` 等标准扩展点实现，不绑架业务代码。
+- **统一约定** —— 共享 `smart-core` 中的响应体、异常、用户会话模型，多模块协同一致。
+- **自动装配** —— 遵循 Spring Boot 自动配置规范，零 XML 配置。
+
+## 模块一览
+
+| 模块 | 能力 | 配置前缀 | 默认状态 |
+|---|---|---|---|
+| `smart-core` | 核心基础库（注解 / DTO / 异常 / 工具类） | - | - |
+| `pagex-spring-boot-starter` | 自动分页 | `cn.smart.pagex` | 关闭 |
+| `wapperx-spring-boot-starter` | 统一响应包装 | `cn.smart.wapperx` | 关闭 |
+| `logtimex-spring-boot-starter` | 方法耗时统计 | `cn.smart.logtimex` | 关闭 |
+| `tokenx-spring-boot-starter` | JWT Token 验证 | `cn.smart.tokenx` | 关闭 |
+| `xxl-jobx-spring-boot-starter` | XXL-JOB 集成 | `cn.smart.xxljobx` | 关闭 |
+| `common-feign-spring-boot-starter` | Feign 响应解码 | `cn.smart.decoderx` | **开启** |
+
+## 环境要求
+
+| 依赖 | 版本 |
+|---|---|
+| JDK | 8 及以上 |
+| Maven | 3.6+ |
+| Spring Boot | 2.3.12.RELEASE |
+| Spring Cloud | Hoxton.SR12 |
+| Spring Cloud Alibaba | 2.2.10-RC1 |
 
 ## 项目结构
 
 ```
-wbs-root
+easy-starter
 ├── smart-core                          # 核心基础库（注解、DTO、异常、工具类）
 ├── pagex-spring-boot-starter           # 自动分页 Starter
 ├── wapperx-spring-boot-starter         # 统一响应包装 Starter
@@ -46,7 +89,7 @@ BizException.throwBizException(400, "参数错误");
 - **功能**: 统一 API 响应格式，包含 `code`、`message`、`data` 三个字段
 
 ```java
-// 成功响应 -> {"code":0, "message":"success", "data": ...}
+// 成功响应 -> {"code":0, "message":"成功", "data": ...}
 ApiResponse.success(data);
 
 // 错误响应 -> {"code":500, "message":"系统异常", "data": null}
@@ -182,7 +225,7 @@ public class UserController {
     public User getUser(@PathVariable Long id) {
         return userService.getById(id);
     }
-    // 响应: {"code":0, "message":"success", "data":{"id":1, "name":"张三"}}
+    // 响应: {"code":0, "message":"成功", "data":{"id":1, "name":"张三"}}
 }
 ```
 
@@ -214,7 +257,7 @@ public class RawController {
 当返回值为 PageHelper 的 `Page` 对象时，自动提取为包含 `total` 和 `items` 的结构：
 
 ```json
-{"code":0, "message":"success", "data":{"total":100, "items":[...]}}
+{"code":0, "message":"成功", "data":{"total":100, "items":[...]}}
 ```
 
 ---
@@ -249,12 +292,13 @@ cn:
 public void processData() {
     // ... 耗时操作
 }
-// 日志输出: Method processData execution time: 342 ms
+// 日志输出: [com.example.MyService.processData] 执行耗时: 342 ms
 
 @LogTimeX("导入用户数据")
 public void importUsers() {
     // ... 耗时操作
 }
+// 日志输出: [导入用户数据] 执行耗时: 1024 ms
 ```
 
 ---
@@ -298,6 +342,8 @@ cn:
 
 ### 使用方式
 
+Token 支持两种传递方式，优先取请求头 `token`，其次取 `Authorization: Bearer xxx`。
+
 ```java
 @RestController
 @RequestMapping("/api")
@@ -313,9 +359,9 @@ public class UserController {
 
 **Token 验证规则：**
 
-- 请求头 `token` 为空 -> 抛出 `BizException(403, "token cannot be empty")`
-- Token 签名无效 -> 抛出 `BizException(403, "token incorrect or invalid")`
-- Token 已过期 -> 抛出 `BizException(406, "token expired")`
+- 请求头 `token` 为空 -> 抛出 `BizException(403, "token不能为空")`
+- Token 签名无效 -> 抛出 `BizException(403, "token不正确或失效")`
+- Token 已过期 -> 抛出 `BizException(406, "token时间过期")`
 - 验证通过 -> 解析 payload 到 `UserSession`，存入 `UserContext`
 
 ---
@@ -424,19 +470,25 @@ public interface UserFeignClient {
 **解码规则：**
 
 - `code == 0` 且 `data != null` -> 返回 `data` 反序列化后的对象
+- `code == 0` 且 `data == null` -> 返回 `null`
 - `code != 0` -> 抛出 `BizException(code, msg)`
-- `data == null` -> 抛出 `BizException(1, "data is empty")`
-- 响应不包含 `code`/`data`/`msg` 字段 -> 按原始 JSON 对象透传
+- 响应不包含 `code` 字段 -> 按原始 JSON 对象透传
 
 ---
 
 ## 快速开始
 
-### 1. 安装到本地仓库
+### 1. 克隆源码并安装到本地仓库
 
 ```bash
+git clone https://github.com/gem921/easy-starter.git
+cd easy-starter
 mvn clean install
 ```
+
+执行后，所有 Starter 会被安装到你本地的 `~/.m2` 仓库，业务项目即可直接引入。
+
+> 如需团队共享，可将构建产物部署到你自己的私有 Maven 仓库（Nexus / 阿里云 packages 等）：在根 `pom.xml` 中配置 `<distributionManagement>`，并在 `~/.m2/settings.xml` 中填入对应仓库的凭据后执行 `mvn clean deploy`。凭据请仅保存在本地 `settings.xml`，切勿提交到任何公开仓库。
 
 ### 2. 在业务项目中引入需要的 Starter
 
@@ -478,7 +530,7 @@ cn:
 
 ---
 
-## Starter 启用状态一览
+## 启用状态一览
 
 | Starter | 配置前缀 | 启用属性 | 默认状态 |
 |---|---|---|---|
@@ -491,6 +543,26 @@ cn:
 
 ---
 
+## 贡献指南
+
+欢迎任何形式的贡献，无论是提交 Issue、完善文档还是发起 Pull Request。
+
+1. Fork 本仓库到你的账户。
+2. 创建特性分支：`git checkout -b feature/your-feature`。
+3. 提交改动：`git commit -m 'feat: 描述你的改动'`。
+4. 推送分支：`git push origin feature/your-feature`。
+5. 在 GitHub 上发起 Pull Request。
+
+提交前请确保：
+
+- 代码风格与现有模块保持一致。
+- 新增能力补充对应的说明文档。
+- 执行 `mvn clean install` 通过编译。
+
+如果这个项目对你有帮助，欢迎点一个 Star 支持一下。
+
+---
+
 ## 开源协议
 
-[LICENSE](LICENSE)
+本项目基于 [Apache License 2.0](LICENSE) 协议开源，可自由用于商业和非商业项目。
