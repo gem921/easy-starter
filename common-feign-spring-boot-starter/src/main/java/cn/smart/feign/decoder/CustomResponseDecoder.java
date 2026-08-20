@@ -1,79 +1,144 @@
 package cn.smart.feign.decoder;
 
-import cn.hutool.core.util.TypeUtil;
-import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
-
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import cn.smart.core.exception.BizException;
 import feign.FeignException;
 import feign.Response;
 import feign.Util;
 import feign.codec.DecodeException;
 import feign.codec.Decoder;
-import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.util.List;
+import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
-@Slf4j
 public class CustomResponseDecoder implements Decoder {
+    private static final String CONTENT_LENGTH = "Content-Length";
+    private static final String CONTENT_TYPE = "Content-Type";
+    private static final Collection<String> JSON_CONTENT_TYPE =
+            java.util.Collections.singletonList("application/json;charset=UTF-8");
+
+    private final Decoder delegate;
+    private final ObjectMapper objectMapper;
+
+    public CustomResponseDecoder(Decoder delegate, ObjectMapper objectMapper) {
+        this.delegate = delegate;
+        this.objectMapper = objectMapper;
+    }
 
     @Override
     public Object decode(Response response, Type type) throws IOException, DecodeException, FeignException {
         if (response.body() == null) {
-            throw new DecodeException(response.status(), "没有数据响应", response.request());
+            return delegate.decode(response, type);
+        }
+        if (!mayContainJson(response)) {
+            return delegate.decode(response, type);
         }
 
-        String bodyStr = Util.toString(response.body().asReader(Util.UTF_8));
-        JSONObject jsonObject = JSONUtil.parseObj(bodyStr, true);
-
-        // 判断是否符合标准返回格式
-        if (jsonObject.get("code") == null || (!jsonObject.containsKey("message") && !jsonObject.containsKey("msg"))) {
-            // 非标准格式，直接返回原数据
-            return jsonObject;
+        byte[] originalBody = Util.toByteArray(response.body().asInputStream());
+        if (originalBody.length == 0) {
+            return delegate.decode(rebuildResponse(response, originalBody, false), type);
         }
 
-        // 标准格式处理
-        int code = jsonObject.getInt("code");
-        Object data = jsonObject.get("data");
-        String message = jsonObject.getStr("message", jsonObject.getStr("msg"));
+        JsonNode root;
+        try {
+            root = objectMapper.readTree(originalBody);
+        } catch (IOException ignored) {
+            return delegate.decode(rebuildResponse(response, originalBody, false), type);
+        }
+
+        if (!isApiResponse(root)) {
+            return delegate.decode(rebuildResponse(response, originalBody, false), type);
+        }
+
+        int code = readCode(root.get("code"), response);
+        String message = readMessage(root);
         if (code != 0) {
             throw new BizException(code, message);
         }
 
-        try {
-            Class<?> targetClass = TypeUtil.getClass(type);
-            if (data == null) {
-                return null;
-            }
+        JsonNode data = root.get("data");
+        boolean stringTarget = resolveBodyClass(type) == String.class && data != null && data.isTextual();
+        byte[] unwrappedBody = data == null || data.isNull()
+                ? "null".getBytes(StandardCharsets.UTF_8)
+                : stringTarget
+                ? data.textValue().getBytes(StandardCharsets.UTF_8)
+                : objectMapper.writeValueAsBytes(data);
+        return delegate.decode(rebuildResponse(response, unwrappedBody, true), type);
+    }
 
-            if (String.class == targetClass) {
-                return data.toString();
+    private boolean mayContainJson(Response response) {
+        for (Map.Entry<String, Collection<String>> header : response.headers().entrySet()) {
+            if (CONTENT_TYPE.equalsIgnoreCase(header.getKey())) {
+                for (String value : header.getValue()) {
+                    String normalized = value.toLowerCase(Locale.ROOT);
+                    if (normalized.contains("/json") || normalized.contains("+json")) {
+                        return true;
+                    }
+                }
+                return false;
             }
-
-            // 支持 List 类型
-            if (List.class.isAssignableFrom(targetClass)) {
-                Type typeArgument = TypeUtil.getTypeArgument(type);
-                Class<?> elementClass = TypeUtil.getClass(typeArgument);
-                return JSONUtil.toList(data.toString(), elementClass);
-            }
-            if (Map.class.isAssignableFrom(targetClass)) {
-                return JSONUtil.parseObj(data);
-            }
-
-            // 支持基本类型
-            if (targetClass.isPrimitive() || targetClass.getName().startsWith("java.lang")) {
-                return data;
-            }
-
-            // 支持自定义对象
-            return JSONUtil.toBean(data.toString(), targetClass);
-
-        } catch (Exception e) {
-            log.error("Feign 响应解析错误: {}", bodyStr, e);
-            throw new DecodeException(1111, "openfeign解析错误", response.request());
         }
+        return true;
+    }
+
+    private Class<?> resolveBodyClass(Type type) {
+        org.springframework.core.ResolvableType resolvableType =
+                org.springframework.core.ResolvableType.forType(type);
+        Class<?> resolved = resolvableType.resolve();
+        while ((resolved == java.util.Optional.class
+                || org.springframework.http.HttpEntity.class.isAssignableFrom(resolved))
+                && resolvableType.hasGenerics()) {
+            resolvableType = resolvableType.getGeneric(0);
+            resolved = resolvableType.resolve();
+        }
+        return resolved;
+    }
+
+    private boolean isApiResponse(JsonNode root) {
+        return root != null
+                && root.isObject()
+                && root.has("code")
+                && root.has("data")
+                && (root.has("message") || root.has("msg"));
+    }
+
+    private int readCode(JsonNode codeNode, Response response) {
+        if (codeNode != null && codeNode.canConvertToInt()) {
+            return codeNode.intValue();
+        }
+        if (codeNode != null && codeNode.isTextual()) {
+            try {
+                return Integer.parseInt(codeNode.textValue());
+            } catch (NumberFormatException ignored) {
+                // Report malformed envelope below.
+            }
+        }
+        throw new DecodeException(response.status(), "响应中的 code 不是有效整数", response.request());
+    }
+
+    private String readMessage(JsonNode root) {
+        JsonNode message = root.has("message") ? root.get("message") : root.get("msg");
+        return message == null || message.isNull() ? "下游服务调用失败" : message.asText();
+    }
+
+    private Response rebuildResponse(Response response, byte[] body, boolean unwrapped) {
+        Map<String, Collection<String>> headers = new LinkedHashMap<>();
+        response.headers().forEach((name, values) -> {
+            if (!CONTENT_LENGTH.equalsIgnoreCase(name)
+                    && !(unwrapped && CONTENT_TYPE.equalsIgnoreCase(name))) {
+                headers.put(name, values);
+            }
+        });
+        headers.put(CONTENT_LENGTH, java.util.Collections.singletonList(String.valueOf(body.length)));
+        if (unwrapped) {
+            headers.put(CONTENT_TYPE, JSON_CONTENT_TYPE);
+        }
+        return response.toBuilder().headers(headers).body(body).build();
     }
 }

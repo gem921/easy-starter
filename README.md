@@ -472,7 +472,7 @@ public interface UserFeignClient {
 - `code == 0` 且 `data != null` -> 返回 `data` 反序列化后的对象
 - `code == 0` 且 `data == null` -> 返回 `null`
 - `code != 0` -> 抛出 `BizException(code, msg)`
-- 响应不包含 `code` 字段 -> 按原始 JSON 对象透传
+- 非统一响应（普通 JSON、数组、文本、文件等）-> 委托 Spring Cloud 默认解码器按 Feign 方法声明类型处理
 
 ---
 

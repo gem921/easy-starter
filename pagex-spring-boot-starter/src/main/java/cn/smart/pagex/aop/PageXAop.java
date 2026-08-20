@@ -1,7 +1,5 @@
 package cn.smart.pagex.aop;
 
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.ReflectUtil;
 import cn.smart.pagex.api.PageParam;
 import cn.smart.pagex.properties.PageXProperty;
 import com.github.pagehelper.PageHelper;
@@ -68,14 +66,14 @@ public class PageXAop {
 
                 if (pageNum == null) {
                     String p = request.getParameter("pageNum");
-                    if (ObjectUtil.isNotEmpty(p)) {
+                    if (p != null && !p.isEmpty()) {
                         pageNum = Integer.valueOf(p);
                     }
                 }
 
                 if (pageSize == null) {
                     String s = request.getParameter("pageSize");
-                    if (ObjectUtil.isNotEmpty(s)) {
+                    if (s != null && !s.isEmpty()) {
                         pageSize = Integer.valueOf(s);
                     }
                 }
@@ -115,12 +113,9 @@ public class PageXAop {
 
     private Integer readIntegerProperty(Object target, String methodName) {
         try {
-            Method method = ReflectUtil.getMethod(target.getClass(), methodName);
-            if (method == null) {
-                return null;
-            }
+            Method method = target.getClass().getMethod(methodName);
             Object value = method.invoke(target);
-            if (ObjectUtil.isEmpty(value)) {
+            if (value == null || value.toString().isEmpty()) {
                 return null;
             }
             if (value instanceof Number) {
