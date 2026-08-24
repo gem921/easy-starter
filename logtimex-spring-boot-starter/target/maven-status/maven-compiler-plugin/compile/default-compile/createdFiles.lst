@@ -1,4 +1,0 @@
-cn\smart\logtimex\autoconfigure\LogTimeXAutoConfiguration.class
-cn\smart\logtimex\aop\LogTimeXAop.class
-cn\smart\logtimex\properties\LogTimeXProperty.class
-META-INF\spring-configuration-metadata.json

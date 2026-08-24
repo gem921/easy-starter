@@ -1,3 +1,0 @@
-#接口 = 实现类
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-cn.smart.logtimex.autoconfigure.LogTimeXAutoConfiguration
