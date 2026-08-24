@@ -44,8 +44,11 @@ public class ApiResponseAdvice implements ResponseBodyAdvice<Object> {
             return false;
         }
         Class<?> parameterType = methodParameter.getParameterType();
-        if (Void.TYPE == parameterType
-                || ResponseEntity.class.isAssignableFrom(parameterType)
+        if ((Void.TYPE == parameterType || Void.class == parameterType)
+                && writesDirectlyToResponse(methodParameter)) {
+            return false;
+        }
+        if (ResponseEntity.class.isAssignableFrom(parameterType)
                 || Resource.class.isAssignableFrom(parameterType)
                 || StreamingResponseBody.class.isAssignableFrom(parameterType)
                 || byte[].class == parameterType) {
@@ -122,6 +125,18 @@ public class ApiResponseAdvice implements ResponseBodyAdvice<Object> {
             return  ApiResponse.success(map);
         }
         return apiResponse;
+    }
+
+    private boolean writesDirectlyToResponse(MethodParameter methodParameter) {
+        for (Class<?> parameterType : methodParameter.getExecutable().getParameterTypes()) {
+            String typeName = parameterType.getName();
+            if ("javax.servlet.http.HttpServletResponse".equals(typeName)
+                    || "jakarta.servlet.http.HttpServletResponse".equals(typeName)
+                    || ServerHttpResponse.class.isAssignableFrom(parameterType)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private String getFieldErrorMessage(FieldError fieldError) {
