@@ -2,8 +2,11 @@ package cn.smart.feign.decoder;
 
 import cn.smart.core.exception.BizException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import feign.Feign;
 import feign.Request;
+import feign.RequestLine;
 import feign.Response;
+import feign.codec.DecodeException;
 import feign.codec.Decoder;
 import feign.optionals.OptionalDecoder;
 import org.junit.jupiter.api.BeforeEach;
@@ -110,6 +113,20 @@ class CustomResponseDecoderTests {
     }
 
     @Test
+    void decodesNullDataAsAnEmptyBody() throws Exception {
+        String body = "{\"code\":0,\"message\":\"ok\",\"data\":null}";
+        Type optionalType = new ParameterizedTypeReference<Optional<String>>() { }.getType();
+        Type entityType = new ParameterizedTypeReference<ResponseEntity<String>>() { }.getType();
+
+        assertThat(decoder.decode(jsonResponse(body), String.class)).isNull();
+        assertThat(decoder.decode(jsonResponse(body), optionalType)).isEqualTo(Optional.empty());
+
+        ResponseEntity<?> entity = (ResponseEntity<?>) decoder.decode(jsonResponse(body), entityType);
+        assertThat(entity.getStatusCodeValue()).isEqualTo(200);
+        assertThat(entity.getBody()).isNull();
+    }
+
+    @Test
     void throwsBusinessExceptionForNonZeroCode() {
         assertThatThrownBy(() -> decoder.decode(jsonResponse(
                 "{\"code\":403,\"message\":\"forbidden\",\"data\":null}"), User.class))
@@ -119,6 +136,21 @@ class CustomResponseDecoderTests {
                     assertThat(exception.getCode()).isEqualTo(403);
                     assertThat(exception.getMessage()).isEqualTo("forbidden");
                 });
+    }
+
+    @Test
+    void feignClientPreservesBusinessExceptionAsCause() {
+        TestClient client = Feign.builder()
+                .decoder(decoder)
+                .client((request, options) -> jsonResponse(
+                        "{\"code\":403,\"message\":\"forbidden\",\"data\":null}")
+                        .toBuilder().request(request).build())
+                .target(TestClient.class, "http://localhost");
+
+        assertThatThrownBy(client::getUser)
+                .isInstanceOf(DecodeException.class)
+                .hasCauseInstanceOf(BizException.class)
+                .satisfies(error -> assertThat(((BizException) error.getCause()).getCode()).isEqualTo(403));
     }
 
     private Response jsonResponse(String body) {
@@ -149,5 +181,10 @@ class CustomResponseDecoderTests {
     static class Status {
         public int code;
         public String message;
+    }
+
+    interface TestClient {
+        @RequestLine("GET /test")
+        User getUser();
     }
 }

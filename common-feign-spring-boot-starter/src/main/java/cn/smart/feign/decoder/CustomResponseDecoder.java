@@ -63,10 +63,11 @@ public class CustomResponseDecoder implements Decoder {
         }
 
         JsonNode data = root.get("data");
-        boolean stringTarget = resolveBodyClass(type) == String.class && data != null && data.isTextual();
-        byte[] unwrappedBody = data == null || data.isNull()
-                ? "null".getBytes(StandardCharsets.UTF_8)
-                : stringTarget
+        if (data.isNull()) {
+            return delegate.decode(rebuildResponse(response, new byte[0], true), type);
+        }
+        boolean stringTarget = data.isTextual() && resolveBodyClass(type) == String.class;
+        byte[] unwrappedBody = stringTarget
                 ? data.textValue().getBytes(StandardCharsets.UTF_8)
                 : objectMapper.writeValueAsBytes(data);
         return delegate.decode(rebuildResponse(response, unwrappedBody, true), type);
@@ -91,7 +92,8 @@ public class CustomResponseDecoder implements Decoder {
         org.springframework.core.ResolvableType resolvableType =
                 org.springframework.core.ResolvableType.forType(type);
         Class<?> resolved = resolvableType.resolve();
-        while ((resolved == java.util.Optional.class
+        while (resolved != null
+                && (resolved == java.util.Optional.class
                 || org.springframework.http.HttpEntity.class.isAssignableFrom(resolved))
                 && resolvableType.hasGenerics()) {
             resolvableType = resolvableType.getGeneric(0);

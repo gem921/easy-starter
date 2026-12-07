@@ -102,11 +102,11 @@ public class PageXAop {
 
     private Integer normalizePageSize(Integer pageSize) {
         if (pageSize == null || pageSize < 1) {
-            return pageXProperty.getDefaultPageSize();
+            pageSize = pageXProperty.getDefaultPageSize();
         }
         int maxPageSize = pageXProperty.getMaxPageSize();
-        if (maxPageSize > 0 && pageSize > maxPageSize) {
-            return maxPageSize;
+        if (maxPageSize > 0) {
+            return Math.min(Math.max(1, pageSize), maxPageSize);
         }
         return pageSize;
     }

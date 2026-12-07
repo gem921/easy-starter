@@ -23,7 +23,7 @@
     </modules>
     <properties>
         <spring.cloud.version>Hoxton.SR12</spring.cloud.version>
-        <hutool.version>5.8.23</hutool.version>
+        <hutool.version>5.8.35</hutool.version>
     </properties>
 
     <dependencyManagement>

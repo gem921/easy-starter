@@ -1,16 +1,14 @@
 package cn.smart.tokenx.interceptors;
 
 import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.exceptions.ValidateException;
-import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWT;
+import cn.hutool.jwt.JWTPayload;
 import cn.hutool.jwt.JWTUtil;
 import cn.hutool.jwt.JWTValidator;
 import cn.hutool.jwt.signers.JWTSignerUtil;
 import cn.smart.core.exception.BizException;
-
 import cn.smart.core.model.UserSession;
 import cn.smart.core.util.UserContext;
 import cn.smart.tokenx.properties.TokenXProperty;
@@ -20,7 +18,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
+import java.util.Date;
 
 @Slf4j
 public class TokenInterceptor implements HandlerInterceptor {
@@ -43,34 +41,28 @@ public class TokenInterceptor implements HandlerInterceptor {
         }
 
         String token = resolveToken(request);
-        if(ObjectUtil.isEmpty(token)){
-            BizException.throwBizException(403,"token不能为空");
+        if (StrUtil.isEmpty(token)) {
+            throw new BizException(403, "token不能为空");
         }
-        //开始验证token
-        boolean b = false;
         try {
-            JWTValidator.of(token)
-                    .validateAlgorithm(JWTSignerUtil.hs256(jwtKey.getBytes())) // 验证第3部分的签名是否正确
-                    .validateDate(DateUtil.date()); //验证是否过期
-            b=true;
-        }
-        catch (ValidateException ex){
-            log.debug("token已过期", ex);
-            BizException.throwBizException(406,"token时间过期");
-        }
-        catch (Exception ex){
+            JWT jwt = JWTUtil.parseToken(token);
+            JWTValidator validator = JWTValidator.of(jwt)
+                    .validateAlgorithm(JWTSignerUtil.hs256(jwtKey.getBytes()));
+            Date now = DateUtil.date();
+            Date expiresAt = jwt.getPayloads().getDate(JWTPayload.EXPIRES_AT);
+            if (expiresAt != null && expiresAt.before(now)) {
+                throw new BizException(406, "token时间过期");
+            }
+            validator.validateDate(now);
+            UserSession userSession = JSONUtil.toBean(jwt.getPayload().toString(), UserSession.class);
+            UserContext.set(userSession);
+            return true;
+        } catch (BizException ex) {
+            throw ex;
+        } catch (RuntimeException ex) {
             log.debug("token校验失败", ex);
+            throw new BizException(403, "token不正确或失效");
         }
-        if(b==false){
-            //验证不通过
-            BizException.throwBizException(403,"token不正确或失效");
-        }
-        //验证通过
-        final JWT jwt = JWTUtil.parseToken(token);
-        UserSession userSession = JSONUtil.toBean(jwt.getPayload().toString(), UserSession.class);
-        UserContext.set(userSession); //把userSession 贴到当前线程的脑门上
-
-        return  true;
     }
 
     @Override

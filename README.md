@@ -249,8 +249,9 @@ public class RawController {
 
 **全局异常处理：**
 
-- `BizException` -> `{"code": 异常码, "message": "异常信息", "data": null}`
-- 其他异常 -> `{"code": 999, "message": "异常信息", "data": null}`
+- `BizException` 返回指定业务码，提示由业务代码提供。
+- `BizValidationException` 继承 `IllegalArgumentException`，以业务码 `999` 返回业务校验提示。
+- 普通异常及包含内部诊断信息的错误使用固定提示，异常详情写入服务端日志。
 
 **PageHelper 分页结果自动处理：**
 
@@ -470,8 +471,8 @@ public interface UserFeignClient {
 **解码规则：**
 
 - `code == 0` 且 `data != null` -> 返回 `data` 反序列化后的对象
-- `code == 0` 且 `data == null` -> 返回 `null`
-- `code != 0` -> 抛出 `BizException(code, msg)`
+- `code == 0` 且 `data == null` -> 普通返回类型得到 `null`，`Optional` 为空，`ResponseEntity` 保留状态与响应头。
+- `code != 0` -> 解码时抛出 `BizException(code, msg)`，Feign 客户端收到的 `DecodeException` 保留这个业务异常作为原因。
 - 非统一响应（普通 JSON、数组、文本、文件等）-> 委托 Spring Cloud 默认解码器按 Feign 方法声明类型处理
 
 ---

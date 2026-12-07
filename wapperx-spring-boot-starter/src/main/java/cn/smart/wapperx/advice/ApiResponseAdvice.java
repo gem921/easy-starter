@@ -1,9 +1,12 @@
 package cn.smart.wapperx.advice;
 
+import cn.hutool.json.JSONConfig;
 import cn.hutool.json.JSONUtil;
 import cn.smart.core.annotation.NoWapperX;
 import cn.smart.core.dto.ApiResponse;
 import cn.smart.core.exception.BizException;
+import cn.smart.core.exception.BizValidationException;
+import cn.smart.core.exception.ErrorMessageSanitizer;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +28,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,18 +81,14 @@ public class ApiResponseAdvice implements ResponseBodyAdvice<Object> {
     }
 
     @ExceptionHandler(Exception.class)
-    // 处理Exception类型的异常
     public ApiResponse<Object> handleException(Exception e) {
-        if (e instanceof BizException){
-            // 如果异常是BizException类型
-            BizException bizException = (BizException) e;
-            // 将异常转换为BizException类型
-            return ApiResponse.error(bizException.getCode(), bizException.getMessage());
-            // 返回错误信息，包括错误码和错误信息
+        int code = e instanceof BizException ? ((BizException) e).getCode() : 999;
+        if ((e instanceof BizException || e instanceof BizValidationException)
+                && !ErrorMessageSanitizer.containsSensitiveDetails(e.getMessage())) {
+            return ApiResponse.error(code, e.getMessage());
         }
         log.error("接口处理异常", e);
-        return ApiResponse.error(999, e.getMessage());
-        // 如果异常不是BizException类型，返回错误码999和错误信息"未知异常"
+        return ApiResponse.error(code, "系统处理失败，请稍后重试");
     }
 
     @Override
@@ -101,7 +101,9 @@ public class ApiResponseAdvice implements ResponseBodyAdvice<Object> {
 
         //如果返回类性是String类型，把ApiResponse转换成String类型
         if(aClass == StringHttpMessageConverter.class){
-            return JSONUtil.toJsonStr(apiResponse);
+            serverHttpResponse.getHeaders().setContentType(
+                    new MediaType(MediaType.APPLICATION_JSON, StandardCharsets.UTF_8));
+            return JSONUtil.toJsonStr(apiResponse, JSONConfig.create().setIgnoreNullValue(false));
         }
 
         if (body instanceof PageInfo){
@@ -143,8 +145,11 @@ public class ApiResponseAdvice implements ResponseBodyAdvice<Object> {
         if (fieldError == null) {
             return "参数校验失败";
         }
-        return fieldError.getDefaultMessage() == null
-                ? "参数校验失败: " + fieldError.getField()
-                : fieldError.getDefaultMessage();
+        if (fieldError.isBindingFailure()) {
+            return "参数格式不正确: " + fieldError.getField();
+        }
+        String message = fieldError.getDefaultMessage();
+        return message == null || ErrorMessageSanitizer.containsSensitiveDetails(message)
+                ? "参数校验失败: " + fieldError.getField() : message;
     }
 }
