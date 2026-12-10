@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+cn.smart.ipx.autoconfigure.IpXAutoConfiguration,\
+cn.smart.ipx.autoconfigure.IpLocationProviderAutoConfiguration,\
+cn.smart.ipx.autoconfigure.IpLocationServiceAutoConfiguration

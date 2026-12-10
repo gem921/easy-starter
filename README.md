@@ -4,12 +4,14 @@
 
 **一组开箱即用的 Spring Boot Starter 集合**
 
-统一响应包装 · 自动分页 · 方法耗时统计 · JWT Token 验证 · XXL-JOB 集成 · Feign 响应解码
+统一响应包装 · 自动分页 · 方法耗时统计 · JWT Token 验证 · XXL-JOB 集成 · Feign 响应解码 · IP 查询 · Excel · 应用监控
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.3.12-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-Hoxton.SR12-brightgreen.svg)](https://spring.io/projects/spring-cloud)
 [![JDK](https://img.shields.io/badge/JDK-8%2B-orange.svg)](https://www.oracle.com/java/)
+
+[GitHub 源码仓库](https://github.com/gem921/easy-starter) · [Gitee 镜像仓库](https://gitee.com/Gem0921/stater-gem)
 
 </div>
 
@@ -26,7 +28,7 @@ Easy Starter 是一组轻量级、低侵入的 Spring Boot Starter 组件集合�
 - **按需引入** —— 每个能力独立成 Starter，用什么引什么，互不依赖。
 - **配置即开关** —— 统一 `cn.smart.*` 配置前缀，一个 `enable` 属性控制启停。
 - **低侵入** —— 基于 AOP、拦截器、`ResponseBodyAdvice` 等标准扩展点实现，不绑架业务代码。
-- **统一约定** —— 共享 `smart-core` 中的响应体、异常、用户会话模型，多模块协同一致。
+- **统一约定** —— 响应包装、认证等模块可以共享 `smart-core` 中的基础类型。IP 查询、Excel 和监控可独立接入。
 - **自动装配** —— 遵循 Spring Boot 自动配置规范，零 XML 配置。
 
 ## 模块一览
@@ -40,6 +42,11 @@ Easy Starter 是一组轻量级、低侵入的 Spring Boot Starter 组件集合�
 | `tokenx-spring-boot-starter` | JWT Token 验证 | `cn.smart.tokenx` | 关闭 |
 | `xxl-jobx-spring-boot-starter` | XXL-JOB 集成 | `cn.smart.xxljobx` | 关闭 |
 | `common-feign-spring-boot-starter` | Feign 响应解码 | `cn.smart.decoderx` | **开启** |
+| `ipx-spring-boot-starter` | 离线 IP 归属地、代理链中的客户端 IP | `cn.smart.ipx` | 开启，归属地查询需要提供数据文件或自定义数据源 |
+| `excelx-spring-boot-starter` | Excel 导入、导出、模板和校验 | `cn.smart.excelx` | 开启 |
+| `monitorx-spring-boot-starter` | Micrometer 指标、方法耗时和可选链路追踪 | `cn.smart.monitorx` | 关闭 |
+
+IP 查询、Excel 和监控的 Maven 依赖、配置和示例见[接入指南](docs/ipx-excelx-monitorx-guide.md)。
 
 ## 环境要求
 
@@ -61,14 +68,17 @@ easy-starter
 ├── logtimex-spring-boot-starter        # 方法耗时统计 Starter
 ├── tokenx-spring-boot-starter          # JWT Token 验证 Starter
 ├── xxl-jobx-spring-boot-starter        # XXL-JOB 集成 Starter
-└── common-feign-spring-boot-starter    # Feign 响应解码 Starter
+├── common-feign-spring-boot-starter    # Feign 响应解码 Starter
+├── ipx-spring-boot-starter             # IP 查询 Starter
+├── excelx-spring-boot-starter          # Excel Starter
+└── monitorx-spring-boot-starter        # 应用监控 Starter
 ```
 
 ---
 
 ## smart-core - 核心基础库
 
-所有 Starter 的公共依赖，提供注解定义、统一响应体、业务异常、用户会话等基础能力。
+供部分 Starter 使用的基础库，提供注解、统一响应体、业务异常和用户会话。
 
 ### BizException - 业务异常
 
@@ -128,7 +138,7 @@ List<String> roles = user.getRoles();
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>pagex-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -199,7 +209,7 @@ public List<User> listUsers(UserQuery query) {
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>wapperx-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -273,7 +283,7 @@ public class RawController {
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>logtimex-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -304,6 +314,29 @@ public void importUsers() {
 
 ---
 
+## IP 查询、Excel 与应用监控
+
+以下三个 Starter 可独立按需引入，不依赖 `smart-core`，也不负责业务接口的统一响应包装或认证上下文。
+
+### ipx-spring-boot-starter
+
+- `ClientIpResolver` 默认返回 Servlet 连接对端地址；只有配置可信代理后，才会根据 `X-Forwarded-For` 逐跳解析客户端地址。
+- `IpLocationService` 使用本地 MaxMind City 或 Country 格式的 `.mmdb` 文件查询归属地。数据文件需由使用方准备；查询结果字段取决于数据库内容。
+
+### excelx-spring-boot-starter
+
+- 使用 `@ExcelColumn` 描述 DTO 的列名、导出顺序、必填规则和日期格式，支持 `.xlsx` 导入、导出与模板生成。
+- 导入结果包含有效数据行和逐行错误信息；支持批次回调，也可在 Servlet 应用中使用下载服务输出 Excel 文件。
+
+### monitorx-spring-boot-starter
+
+- 使用 `MonitorXMetrics` 记录计数器和耗时指标，或通过 `@MonitorX` 统计 Spring Bean 方法的耗时及成功、失败结果。
+- 可选接入 OpenTelemetry 创建业务 Span；指标导出端点和导出后端由使用方的 Actuator、Micrometer 配置提供。
+
+依赖坐标、配置项、使用代码及接入边界见[IP 查询、Excel 和监控接入指南](docs/ipx-excelx-monitorx-guide.md)。
+
+---
+
 ## tokenx-spring-boot-starter - JWT Token 验证
 
 基于 Spring MVC 拦截器 + Hutool JWT 实现的 Token 验证 Starter。自动验证请求头中的 JWT Token，并将解析后的用户信息存入 `UserContext`。
@@ -314,7 +347,7 @@ public void importUsers() {
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>tokenx-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -377,7 +410,7 @@ XXL-JOB 分布式任务调度的 Spring Boot 自动配置 Starter，通过配置
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>xxl-jobx-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -440,7 +473,7 @@ public class MyJobHandler {
 <dependency>
     <groupId>cn.bs</groupId>
     <artifactId>common-feign-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -487,7 +520,7 @@ cd easy-starter
 mvn clean install
 ```
 
-执行后，所有 Starter 会被安装到你本地的 `~/.m2` 仓库，业务项目即可直接引入。
+执行后，所有 Starter 会被安装到你的 Maven 本地仓库，业务项目即可直接引入。默认构建产物是编译后的 JAR 和 POM。
 
 > 如需团队共享，可将构建产物部署到你自己的私有 Maven 仓库（Nexus / 阿里云 packages 等）：在根 `pom.xml` 中配置 `<distributionManagement>`，并在 `~/.m2/settings.xml` 中填入对应仓库的凭据后执行 `mvn clean deploy`。凭据请仅保存在本地 `settings.xml`，切勿提交到任何公开仓库。
 
@@ -499,14 +532,14 @@ mvn clean install
     <dependency>
         <groupId>cn.bs</groupId>
         <artifactId>wapperx-spring-boot-starter</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </dependency>
 
     <!-- 自动分页 -->
     <dependency>
         <groupId>cn.bs</groupId>
         <artifactId>pagex-spring-boot-starter</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </dependency>
 
     <!-- 按需引入其他 Starter ... -->
@@ -541,6 +574,9 @@ cn:
 | tokenx-spring-boot-starter | `cn.smart.tokenx` | `enable=true` | 关闭 |
 | xxl-jobx-spring-boot-starter | `cn.smart.xxljobx` | `enable=true` | 关闭 |
 | common-feign-spring-boot-starter | `cn.smart.decoderx` | `enable=true` | **开启** |
+| ipx-spring-boot-starter | `cn.smart.ipx` | `enable=true` | **开启** |
+| excelx-spring-boot-starter | `cn.smart.excelx` | `enable=true` | **开启** |
+| monitorx-spring-boot-starter | `cn.smart.monitorx` | `enable=true` | 关闭 |
 
 ---
 

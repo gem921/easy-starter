@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+cn.smart.excelx.autoconfigure.ExcelXAutoConfiguration,\
+cn.smart.excelx.autoconfigure.ExcelWebAutoConfiguration

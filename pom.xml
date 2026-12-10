@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>cn.bs</groupId>
     <artifactId>wbs-root</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -20,6 +20,9 @@
         <module>logtimex-spring-boot-starter</module>
         <module>xxl-jobx-spring-boot-starter</module>
         <module>common-feign-spring-boot-starter</module>
+        <module>ipx-spring-boot-starter</module>
+        <module>excelx-spring-boot-starter</module>
+        <module>monitorx-spring-boot-starter</module>
     </modules>
     <properties>
         <spring.cloud.version>Hoxton.SR12</spring.cloud.version>
